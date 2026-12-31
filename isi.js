@@ -71,8 +71,15 @@ const ISI = {
   // Kalimat terakhir, di bawah semua foto
   pesanTerakhir: "Pergilah sejauh yang kamu mau, Ridha. Hi Five tetap berlima.",
 
-  // Cuplikan resmi dari Apple Music, diputar otomatis dan berulang. Kosongkan ("") kalau mau piano.
-  laguCuplikan: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/9e/ba/fa9eba70-2342-6243-0617-db2be2974277/mzaf_10161586659840346903.plus.aac.p.m4a",
+  // Cuplikan resmi dari Apple Music (masing-masing 30 detik), diputar berurutan lalu berulang.
+  laguCuplikan: [
+    "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/9e/ba/fa9eba70-2342-6243-0617-db2be2974277/mzaf_10161586659840346903.plus.aac.p.m4a" /* Colourway */,
+    "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/50/d3/5350d394-9ce3-5da9-6652-32db3e2f703d/mzaf_18303628662801241168.plus.aac.p.m4a" /* Anchor */,
+    "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d8/6d/9c/d86d9c7a-c145-fc61-3ce3-f081203b9eed/mzaf_7485893095848221810.plus.aac.p.m4a" /* Carry You */,
+    "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/d3/25/02d3258c-85d0-6aa5-cca5-e7c0304a79bd/mzaf_7945686092310434051.plus.aac.p.m4a" /* Embody Me */
+  ],
+  sumberLagu: "Lagu: Colourway, Anchor, Carry You, dan Embody Me oleh Novo Amor.",
+  linkLagu: "https://music.apple.com/id/album/colourway/1672226910?i=1672227406",
 
   // Foto bareng: simpan di folder foto dengan nama 1.jpg, 2.jpg, 3.jpg, dan seterusnya (maksimal 30).
   // Keterangan opsional, urut sesuai nomor foto. Contoh: ["Makan siang pertama", "Hi Five lengkap"]

@@ -42,6 +42,8 @@ h1:focus-visible,h2:focus-visible{outline:none}
 @keyframes goyang{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #balasan{min-height:60px;margin:20px 0;font-size:20px;font-weight:600}
 /* halaman ucapan */
+#sumber{margin-top:24px;padding-bottom:50px;font-size:16px}
+#sumber a{color:inherit;font-weight:600}
 #akhir{background:var(--emas);color:var(--tua)}
 #akhir section{max-width:1000px;margin:auto;padding:clamp(48px,9vw,96px) 22px}
 #akhir h1{font-size:clamp(42px,9vw,88px);max-width:10em;margin-bottom:34px}
@@ -95,13 +97,14 @@ dialog::backdrop{background:rgba(35,4,15,.9)}
     <p id="kosong" hidden>Fotonya belum dimasukkan. Simpan di folder "foto" dengan nama 1.jpg, 2.jpg, dan seterusnya, lalu refresh.</p>
     <p id="pesanTerakhir"></p>
     <button id="ulang">Main lagi dari awal</button>
+    <p id="sumber"></p>
   </section>
 </main>
 <button id="musik">Putar lagu</button>
-<audio id="lagu" loop preload="auto"></audio>
+<audio id="lagu" preload="auto"></audio>
 <dialog id="besar" aria-label="Foto ukuran besar"><img alt=""></dialog>
 
-<script src="isi.js?v=5"></script>
+<script src="isi.js?v=6"></script>
 <script>
 const $ = s => document.querySelector(s);
 const buat = (tag, teks) => { const e = document.createElement(tag); if (teks) e.textContent = teks; return e; };
@@ -155,6 +158,11 @@ async function cariFoto(nama) {
 function siapkanAkhir() {
   $("#surat h1").textContent = ISI.surat.judul;
   $("#surat").append(...[...ISI.surat.isi, ISI.surat.penutup].map(t => buat("p", t)));
+  const tautan = buat("a", "Dengar lagu penuhnya di Apple Music");
+  tautan.href = ISI.linkLagu;
+  tautan.target = "_blank";
+  tautan.rel = "noopener";
+  $("#sumber").append(ISI.sumberLagu + " ", tautan);
   $("#pesanTerakhir").textContent = ISI.pesanTerakhir;
   $("#judulFoto").textContent = ISI.judulFoto;
   for (const u of ISI.ucapan) {
@@ -179,7 +187,7 @@ function siapkanAkhir() {
   });
 }
 
-// Lagu utama: cuplikan resmi. Kalau gagal dimuat, ganti ke piano bawaan.
+// Cuplikan resmi diputar bergantian. Yang gagal dimuat dilewati; kalau semua gagal, pakai piano bawaan.
 const lagu = $("#lagu"), musik = $("#musik");
 let mau = false, diam = false;
 
@@ -188,12 +196,16 @@ function putar() { mau = true; diam = false; lagu.play().catch(status); }
 function henti() { mau = false; diam = true; lagu.pause(); }
 
 lagu.onplay = lagu.onpause = status;
-lagu.onerror = () => {
-  if (lagu.src.endsWith("lagu-bawaan.mp3")) return;
-  lagu.src = "lagu-bawaan.mp3";
+const daftar = [...ISI.laguCuplikan];
+let ke = 0;
+function pasang() {
+  lagu.loop = !daftar.length;
+  lagu.src = daftar.length ? daftar[ke %= daftar.length] : "lagu-bawaan.mp3";
   if (mau) putar();
-};
-lagu.src = ISI.laguCuplikan || "lagu-bawaan.mp3";
+}
+lagu.onended = () => { ke++; pasang(); };
+lagu.onerror = () => { if (daftar.length) { daftar.splice(ke, 1); pasang(); } };
+pasang();
 musik.onclick = () => !lagu.paused ? henti() : putar();
 
 // Browser melarang suara sebelum ada klik, jadi lagu mulai di klik pertama, di mana pun
