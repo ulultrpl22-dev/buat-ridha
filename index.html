@@ -105,11 +105,11 @@ dialog::backdrop{background:rgba(35,4,15,.9)}
     <button id="ulang">Main lagi dari awal</button>
   </section>
 </main>
-<button id="musik" hidden>Matikan lagu</button>
+<button id="musik">Putar lagu</button>
 <audio id="lagu" loop preload="auto"></audio>
 <dialog id="besar" aria-label="Foto ukuran besar"><img alt=""></dialog>
 
-<script src="isi.js?v=3"></script>
+<script src="isi.js?v=4"></script>
 <script>
 const $ = s => document.querySelector(s);
 const buat = (tag, teks) => { const e = document.createElement(tag); if (teks) e.textContent = teks; return e; };
@@ -190,11 +190,11 @@ function siapkanAkhir() {
 // Lagu utama: cuplikan resmi. Kalau gagal dimuat, ganti ke piano bawaan.
 // Video YouTube untuk lagu penuh; begitu diputar, cuplikannya berhenti.
 const lagu = $("#lagu"), musik = $("#musik");
-let yt = null, ytMain = false, mau = false;
+let yt = null, ytMain = false, mau = false, diam = false;
 
 function status() { musik.textContent = !lagu.paused || ytMain ? "Matikan lagu" : "Putar lagu"; }
-function putar() { mau = true; lagu.play().catch(status); }
-function henti() { mau = false; lagu.pause(); if (ytMain) yt.pauseVideo(); }
+function putar() { mau = true; diam = false; lagu.play().catch(status); }
+function henti() { mau = false; diam = true; lagu.pause(); if (ytMain) yt.pauseVideo(); }
 
 lagu.onplay = lagu.onpause = status;
 lagu.onerror = () => {
@@ -205,6 +205,11 @@ lagu.onerror = () => {
 lagu.src = ISI.laguCuplikan || "lagu-bawaan.mp3";
 musik.onclick = () => !lagu.paused || ytMain ? henti() : putar();
 
+// Browser melarang suara sebelum ada klik, jadi lagu mulai di klik pertama, di mana pun
+for (const jenis of ["pointerup", "keydown"]) addEventListener(jenis, e => {
+  if (lagu.paused && !diam && !musik.contains(e.target)) putar();
+});
+
 const adaYt = ISI.laguYoutube && location.protocol !== "file:";
 if (adaYt) {
   $("#pemutar p").textContent = ISI.judulLagu;
@@ -213,7 +218,7 @@ if (adaYt) {
     yt = new YT.Player("yt", { events: {
       onStateChange: e => {
         ytMain = e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING;
-        if (ytMain) lagu.pause();
+        if (ytMain) { diam = true; lagu.pause(); }
         status();
       },
       onError: () => { ytMain = false; $("#pemutar").hidden = true; }
@@ -242,13 +247,11 @@ $("#sambutan h1").textContent = ISI.sambutan.judul;
 $("#sambutan p").textContent = ISI.sambutan.teks;
 $("#sambutan button").textContent = ISI.sambutan.tombol;
 $("#sambutan button").onclick = () => {
-  musik.hidden = false;
   $("#pemutar").hidden = !adaYt;
-  putar();
   tampilSoal();
 };
 $("#lanjut").onclick = () => ++no < soal.length ? tampilSoal() : tampilAkhir();
-$("#ulang").onclick = () => { no = 0; henti(); musik.hidden = $("#pemutar").hidden = true; [...kain.children].forEach(x => x.classList.remove("jadi")); buka("sambutan"); };
+$("#ulang").onclick = () => { no = 0; henti(); diam = false; $("#pemutar").hidden = true; [...kain.children].forEach(x => x.classList.remove("jadi")); buka("sambutan"); };
 $("#besar").onclick = () => $("#besar").close();
 siapkanAkhir();
 </script>
