@@ -71,8 +71,9 @@ const ISI = {
   // Kalimat terakhir, di bawah semua foto
   pesanTerakhir: "Pergilah sejauh yang kamu mau, Ridha. Hi Five tetap berlima.",
 
-  // Lagu: simpan lagu pilihan kalian di folder ini dengan nama lagu.mp3.
-  // Kalau tidak ada, yang diputar musik piano lagu-bawaan.wav.
+  // Lagu dari YouTube: isi dengan kode di belakang "watch?v=". Kosongkan ("") kalau mau pakai piano saja.
+  laguYoutube: "9gXsae0FQAc",
+  judulLagu: "Lagu buat Ridha: Colourway, Novo Amor",
 
   // Foto bareng: simpan di folder foto dengan nama 1.jpg, 2.jpg, 3.jpg, dan seterusnya (maksimal 30).
   // Keterangan opsional, urut sesuai nomor foto. Contoh: ["Makan siang pertama", "Hi Five lengkap"]
