@@ -41,6 +41,10 @@ h1:focus-visible,h2:focus-visible{outline:none}
 #pilihan button:disabled{cursor:default}
 @keyframes goyang{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #balasan{min-height:60px;margin:20px 0;font-size:20px;font-weight:600}
+/* lagu penuh: bar tipis yang tetap ada di semua halaman */
+body{padding-bottom:42px}
+#penuh{position:fixed;left:0;right:0;bottom:0;width:100%;height:42px;border:0;z-index:7;background:#fff}
+#ajakan{color:var(--emas);font-weight:600}
 /* halaman ucapan */
 #sumber{margin-top:24px;padding-bottom:50px;font-size:16px}
 #sumber a{color:inherit;font-weight:600}
@@ -50,7 +54,7 @@ h1:focus-visible,h2:focus-visible{outline:none}
 #surat p{font-size:20px;max-width:34em;margin-bottom:18px}
 #surat p:nth-last-child(2){font-size:clamp(26px,4.5vw,36px);line-height:1.25;font-weight:800;margin-top:40px;max-width:22em}
 #pesanTerakhir{font-size:clamp(32px,6vw,58px);line-height:1.12;font-weight:800;letter-spacing:-.02em;max-width:15em;margin-top:80px;text-wrap:balance}
-#musik{position:fixed;right:16px;bottom:16px;z-index:8;background:var(--tua);color:var(--putih);border:2px solid var(--emas);border-radius:10px;padding:10px 16px;font-size:16px;font-weight:600}
+#musik{position:fixed;right:16px;bottom:56px;z-index:8;background:var(--tua);color:var(--putih);border:2px solid var(--emas);border-radius:10px;padding:10px 16px;font-size:16px;font-weight:600}
 #surat p:last-child{font-weight:800;margin:30px 0 0}
 .pita{background:var(--marun);color:var(--putih)}
 #orang>div{display:grid;grid-template-columns:76px 1fr;gap:20px;padding:26px 0;max-width:760px}
@@ -77,7 +81,7 @@ dialog::backdrop{background:rgba(35,4,15,.9)}
 <div class="kain" id="kain" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 
 <main class="layar" id="sambutan">
-  <h1></h1><p></p><button class="utama"></button>
+  <h1></h1><p></p><p id="ajakan"></p><button class="utama"></button>
 </main>
 
 <main class="layar" id="kuis" hidden>
@@ -100,11 +104,12 @@ dialog::backdrop{background:rgba(35,4,15,.9)}
     <p id="sumber"></p>
   </section>
 </main>
-<button id="musik">Putar lagu</button>
+<iframe id="penuh" title="Lagu penuh: Colourway, Novo Amor (Bandcamp)" allow="autoplay"></iframe>
+<button id="musik" hidden>Putar lagu</button>
 <audio id="lagu" preload="auto"></audio>
 <dialog id="besar" aria-label="Foto ukuran besar"><img alt=""></dialog>
 
-<script src="isi.js?v=6"></script>
+<script src="isi.js?v=7"></script>
 <script>
 const $ = s => document.querySelector(s);
 const buat = (tag, teks) => { const e = document.createElement(tag); if (teks) e.textContent = teks; return e; };
@@ -189,11 +194,11 @@ function siapkanAkhir() {
 
 // Cuplikan resmi diputar bergantian. Yang gagal dimuat dilewati; kalau semua gagal, pakai piano bawaan.
 const lagu = $("#lagu"), musik = $("#musik");
-let mau = false, diam = false;
+let mau = false, penuhDipakai = false;
 
 function status() { musik.textContent = !lagu.paused ? "Matikan lagu" : "Putar lagu"; }
-function putar() { mau = true; diam = false; lagu.play().catch(status); }
-function henti() { mau = false; diam = true; lagu.pause(); }
+function putar() { mau = true; lagu.play().catch(status); }
+function henti() { mau = false; lagu.pause(); }
 
 lagu.onplay = lagu.onpause = status;
 const daftar = [...ISI.laguCuplikan];
@@ -208,10 +213,16 @@ lagu.onerror = () => { if (daftar.length) { daftar.splice(ke, 1); pasang(); } };
 pasang();
 musik.onclick = () => !lagu.paused ? henti() : putar();
 
-// Browser melarang suara sebelum ada klik, jadi lagu mulai di klik pertama, di mana pun
-for (const jenis of ["pointerup", "keydown"]) addEventListener(jenis, e => {
-  if (lagu.paused && !diam && !musik.contains(e.target)) putar();
-});
+$("#penuh").src = ISI.laguPenuh;
+$("#ajakan").textContent = ISI.ajakanLagu;
+// Begitu bar lagu penuh ditekan, cuplikan berhenti supaya suaranya tidak dobel
+addEventListener("blur", () => setTimeout(() => {
+  if (document.activeElement !== $("#penuh")) return;
+  penuhDipakai = true;
+  henti();
+  musik.hidden = true;
+}));
+
 
 // Pelan di awal dan akhir supaya sambungan ulangannya halus
 setInterval(() => {
@@ -236,10 +247,11 @@ $("#sambutan h1").textContent = ISI.sambutan.judul;
 $("#sambutan p").textContent = ISI.sambutan.teks;
 $("#sambutan button").textContent = ISI.sambutan.tombol;
 $("#sambutan button").onclick = () => {
+  if (!penuhDipakai) { musik.hidden = false; putar(); }
   tampilSoal();
 };
 $("#lanjut").onclick = () => ++no < soal.length ? tampilSoal() : tampilAkhir();
-$("#ulang").onclick = () => { no = 0; henti(); diam = false; [...kain.children].forEach(x => x.classList.remove("jadi")); buka("sambutan"); };
+$("#ulang").onclick = () => { no = 0; henti(); musik.hidden = true; [...kain.children].forEach(x => x.classList.remove("jadi")); buka("sambutan"); };
 $("#besar").onclick = () => $("#besar").close();
 siapkanAkhir();
 </script>

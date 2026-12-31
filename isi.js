@@ -71,7 +71,11 @@ const ISI = {
   // Kalimat terakhir, di bawah semua foto
   pesanTerakhir: "Pergilah sejauh yang kamu mau, Ridha. Hi Five tetap berlima.",
 
-  // Cuplikan resmi dari Apple Music (masing-masing 30 detik), diputar berurutan lalu berulang.
+  // Lagu penuh dari Bandcamp resmi Novo Amor, mulai dari Colourway.
+  laguPenuh: "https://bandcamp.com/EmbeddedPlayer/album=48943485/size=small/bgcol=ffffff/linkcol=5a0f2b/track=606112969/transparent=true/",
+  ajakanLagu: "Nyalakan lagunya dulu: tekan tombol play di paling bawah layar.",
+
+  // Cadangan kalau bar lagu tidak ditekan. Cuplikan resmi dari Apple Music (masing-masing 30 detik), diputar berurutan lalu berulang.
   laguCuplikan: [
     "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/9e/ba/fa9eba70-2342-6243-0617-db2be2974277/mzaf_10161586659840346903.plus.aac.p.m4a" /* Colourway */,
     "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/53/50/d3/5350d394-9ce3-5da9-6652-32db3e2f703d/mzaf_18303628662801241168.plus.aac.p.m4a" /* Anchor */,
