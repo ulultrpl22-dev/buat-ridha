@@ -1,0 +1,81 @@
+// SEMUA TULISAN ADA DI SINI. Ganti teks di antara tanda kutip, simpan, lalu refresh web-nya.
+const ISI = {
+  sambutan: {
+    judul: "Selamat datang, Ridha yang lantam!",
+    teks: "Ada sesuatu buat kamu di dalam. Simpan dulu ngeluhnya. Tapi enak aja langsung masuk. Jawab dulu empat pertanyaan ini, biar ketahuan kamu beneran kenal kami atau cuma numpang lantam.",
+    tombol: "Siap, siapa takut"
+  },
+
+  // benar: true = jawaban yang betul. "balasan" muncul setelah pilihan itu diklik.
+  pertanyaan: [
+    {
+      tanya: "Apa sebutan Ulul untuk Ridha?",
+      pilihan: [
+        { teks: "Si cantik", balasan: "Ga mungkin Ulul memuji Ridha." },
+        { teks: "Mba Ridha", balasan: "Kesopanan. Ulul ga sesopan itu ke kamu." },
+        { teks: "Orang Lampung", benar: true, balasan: "Betul! Siapa lagi kalau bukan si orang Lampung." },
+        { teks: "Ridha ajah", balasan: "Kurang kreatif. Ingat-ingat asalmu dari mana." }
+      ]
+    },
+    {
+      tanya: "Apa yang suka dilakukan Ridha ke Mba Anya?",
+      pilihan: [
+        { teks: "Mentraktir makan siang tiap hari", balasan: "Mba Anya juga maunya begitu. Sayangnya bukan." },
+        { teks: "Nyenggol-nyenggol kalau ada orang yang Ridha ga suka", benar: true, balasan: "Betul! Lengan Mba Anya saksinya." },
+        { teks: "Memuji dengan suara lembut", balasan: "Suara lembut? Ridha? Coba lagi." },
+        { teks: "Duduk diam dengan tenang", balasan: "Ridha diam itu belum pernah terjadi." }
+      ]
+    },
+    {
+      tanya: "Apa yang disukai Mba Alin?",
+      pilihan: [
+        { teks: "Air putih hangat", balasan: "Terlalu sehat buat Mba Alin." },
+        { teks: "Teh manis", balasan: "Udah dekat, sama-sama diminum. Tapi yang ini lebih hitam." },
+        { teks: "Jus buah", balasan: "Bukan. Petunjuk: perutnya protes pun tetap diminum." },
+        { teks: "Kopi", benar: true, balasan: "Betul! Mau mencret, tsunami, angin ribut, Mba Alin tetap bakal minum kopi." }
+      ]
+    },
+    {
+      tanya: "Siapa yang paling kecil di antara Hi Five?",
+      pilihan: [
+        { teks: "Mba Anya", balasan: "Kebalik! Mba Anya malah yang paling tua." },
+        { teks: "Mba Alin", balasan: "Bukan. Mba Alin itu persis di bawah Mba Anya." },
+        { teks: "Aisyah", benar: true, balasan: "Betul! Aisyah si paling bungsu." },
+        { teks: "Ulul", balasan: "Hampir! Ulul masih di atas Aisyah." }
+      ]
+    }
+  ],
+
+  surat: {
+    judul: "Sebentar, tapi membekas",
+    isi: [
+      "Ridha, sekarang bercandanya kami simpan dulu sebentar, ya.",
+      "Kita ini sebenarnya jauh berbeda. Kamu dan Ulul dari Sumatera, ngomong biasa saja kedengarannya kayak lagi berantem. Anya, Alin, dan Aisyah dari Jakarta, yang dua di antaranya malah ngomongnya pelan sekali. Bahasanya beda, nadanya beda, volumenya apalagi. Tapi entah bagaimana, kita berlima bisa duduk bareng dan merasa cocok.",
+      "Kami hafal keluhanmu. Kami hafal nada suaramu waktu mulai cerita soal orang yang kamu ga suka, lengkap dengan makiannya. Kami ketawa, kami geleng-geleng kepala. Tapi kami juga tahu, orang cuma berani sejujur itu di tempat yang dia rasa aman. Terima kasih sudah merasa aman di antara kami.",
+      "Kamu juga orang yang paling susah diajak pergi bareng. Ada saja kegiatanmu di luar. Dulu kami suka protes. Sekarang kami malah bersyukur untuk setiap kali kamu bisa ikut, karena ternyata jumlahnya memang ga banyak, dan semuanya kami ingat.",
+      "Besok kantor pasti lebih tenang. Ga ada yang ngomel, ga ada yang adu bacot, ga ada yang tiba-tiba nyenggol. Dulu mungkin kami pernah minta kamu pelan sedikit. Sekarang kami rela berisik lagi, asal kamu masih di sini.",
+      "Di tempat baru nanti, mungkin ada yang kaget dengar cara bicaramu. Jangan buru-buru mengecilkan diri. Beri mereka waktu, seperti kami dulu. Nanti mereka juga akan tahu, di balik suara yang lantam itu ada hati yang gampang disayang.",
+      "Kamu memang cuma sebentar di kantor ini. Tapi di hati kami, kamu ga pernah sebentar."
+    ],
+    penutup: "Dari kami yang akan selalu menyisakan tempat untukmu: Anya, Alin, Ulul, Aisyah"
+  },
+
+  // Foto wajah (opsional): simpan di folder foto dengan nama sesuai "foto", misalnya anya.jpg
+  ucapan: [
+    { nama: "Mba Anya", foto: "anya", teks: "Dha, dari semua orang di sini, kamu paling banyak cerita ke aku. Yang bikin kesal, yang bikin capek, sampai yang cuma perlu dikeluarkan biar lega. Mungkin aku ga selalu punya jawabannya, tapi aku senang kamu memilih aku buat dengar. Nanti kalau ada orang yang kamu ga suka lewat, lenganku pasti nunggu disenggol. Kita ga sekantor lagi, tapi tempat ceritamu ga ikut pindah. Telepon aku kapan saja. Aku masih mau dengar semuanya." },
+    { nama: "Mba Alin", foto: "alin", teks: "Ridha, aku tahu kamu suka segan sama aku. Mungkin karena aku ngomongnya pelan, jadi kamu ikut menahan suara. Padahal diam-diam aku senang kalau kamu lagi rame. Aku memang ga banyak bicara, jadi mungkin kamu ga pernah tahu ini: aku sayang sama kamu, dan aku bakal kehilangan. Lain kali kita ketemu, jangan segan lagi, ya. Duduk saja, cerita sekeras yang kamu mau. Kopinya biar aku yang siapkan." },
+    { nama: "Ulul", foto: "ulul", teks: "Woi, orang Lampung. Di kantor ini cuma kau yang bisa mengimbangi mulutku. Orang lain dengar kita adu bacot mungkin kira kita musuhan, padahal itu cara kita akrab. Sama-sama dari Sumatera, sama-sama jauh dari rumah, dan dengar suara kau yang lantam itu bikin tempat ini terasa sedikit kayak kampung sendiri. Habis ini aku mau ribut sama siapa? Katanya aku ga mungkin memuji kau, jadi sekali ini saja: kau orang baik, Dha. Aku bakal rindu. Udah, jangan nangis. Jelek." },
+    { nama: "Aisyah", foto: "aisyah", teks: "Mba Ridha, aku tahu Mba suka segan sama aku karena aku orangnya pelan. Mba yang selantam itu, tapi ke aku selalu lebih hati-hati. Mungkin Mba kira aku ga sadar. Aku sadar, Mba, dan buatku itu manis sekali. Aku ga pandai ngomong panjang, jadi aku titip lewat tulisan ini: terima kasih sudah jadi kakak yang rame dan lembut dengan cara Mba sendiri. Semoga di tempat baru, ada yang menjaga perasaan Mba seperti Mba menjaga perasaanku." }
+  ],
+
+  // Kalimat terakhir, di bawah semua foto
+  pesanTerakhir: "Pergilah sejauh yang kamu mau, Ridha. Hi Five tetap berlima.",
+
+  // Lagu: simpan lagu pilihan kalian di folder ini dengan nama lagu.mp3.
+  // Kalau tidak ada, yang diputar musik piano lagu-bawaan.wav.
+
+  // Foto bareng: simpan di folder foto dengan nama 1.jpg, 2.jpg, 3.jpg, dan seterusnya (maksimal 30).
+  // Keterangan opsional, urut sesuai nomor foto. Contoh: ["Makan siang pertama", "Hi Five lengkap"]
+  judulFoto: "Hi Five, lengkap berlima",
+  keteranganFoto: []
+};
