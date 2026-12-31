@@ -71,9 +71,11 @@ const ISI = {
   // Kalimat terakhir, di bawah semua foto
   pesanTerakhir: "Pergilah sejauh yang kamu mau, Ridha. Hi Five tetap berlima.",
 
-  // Lagu dari YouTube: isi dengan kode di belakang "watch?v=". Kosongkan ("") kalau mau pakai piano saja.
+  // Cuplikan resmi dari Apple Music, diputar otomatis dan berulang. Kosongkan ("") kalau mau piano.
+  laguCuplikan: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/9e/ba/fa9eba70-2342-6243-0617-db2be2974277/mzaf_10161586659840346903.plus.aac.p.m4a",
+  // Lagu penuh di YouTube: kode di belakang "watch?v=".
   laguYoutube: "9gXsae0FQAc",
-  judulLagu: "Lagu buat Ridha: Colourway, Novo Amor",
+  judulLagu: "Colourway, Novo Amor. Tekan play di video untuk dengar lagu penuhnya.",
 
   // Foto bareng: simpan di folder foto dengan nama 1.jpg, 2.jpg, 3.jpg, dan seterusnya (maksimal 30).
   // Keterangan opsional, urut sesuai nomor foto. Contoh: ["Makan siang pertama", "Hi Five lengkap"]

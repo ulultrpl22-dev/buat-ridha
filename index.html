@@ -106,10 +106,10 @@ dialog::backdrop{background:rgba(35,4,15,.9)}
   </section>
 </main>
 <button id="musik" hidden>Matikan lagu</button>
-<audio id="piano" loop preload="none" src="lagu-bawaan.mp3"></audio>
+<audio id="lagu" loop preload="auto"></audio>
 <dialog id="besar" aria-label="Foto ukuran besar"><img alt=""></dialog>
 
-<script src="isi.js"></script>
+<script src="isi.js?v=3"></script>
 <script>
 const $ = s => document.querySelector(s);
 const buat = (tag, teks) => { const e = document.createElement(tag); if (teks) e.textContent = teks; return e; };
@@ -187,42 +187,40 @@ function siapkanAkhir() {
   });
 }
 
-// Lagu dari YouTube; kalau tidak bisa (misalnya dibuka tanpa internet), pakai piano bawaan
-const piano = $("#piano"), musik = $("#musik");
-let yt = null, ytSiap = false, pakaiPiano = !ISI.laguYoutube || location.protocol === "file:", mau = false, bunyi = false;
+// Lagu utama: cuplikan resmi. Kalau gagal dimuat, ganti ke piano bawaan.
+// Video YouTube untuk lagu penuh; begitu diputar, cuplikannya berhenti.
+const lagu = $("#lagu"), musik = $("#musik");
+let yt = null, ytMain = false, mau = false;
 
-function status(nyala) { bunyi = nyala; musik.textContent = nyala ? "Matikan lagu" : "Putar lagu"; }
-function putar() {
-  mau = true;
-  if (pakaiPiano) piano.play().catch(() => status(false));
-  else if (ytSiap) yt.playVideo();
-}
-function henti() { mau = false; piano.pause(); if (ytSiap) yt.pauseVideo(); status(false); }
-function kePiano() { pakaiPiano = true; $("#pemutar").hidden = true; if (mau) putar(); }
+function status() { musik.textContent = !lagu.paused || ytMain ? "Matikan lagu" : "Putar lagu"; }
+function putar() { mau = true; lagu.play().catch(status); }
+function henti() { mau = false; lagu.pause(); if (ytMain) yt.pauseVideo(); }
 
-piano.onplay = () => status(true);
-piano.onpause = () => status(false);
-musik.onclick = () => bunyi ? henti() : putar();
+lagu.onplay = lagu.onpause = status;
+lagu.onerror = () => {
+  if (lagu.src.endsWith("lagu-bawaan.mp3")) return;
+  lagu.src = "lagu-bawaan.mp3";
+  if (mau) putar();
+};
+lagu.src = ISI.laguCuplikan || "lagu-bawaan.mp3";
+musik.onclick = () => !lagu.paused || ytMain ? henti() : putar();
 
-if (!pakaiPiano) {
+const adaYt = ISI.laguYoutube && location.protocol !== "file:";
+if (adaYt) {
   $("#pemutar p").textContent = ISI.judulLagu;
   $("#yt").src = `https://www.youtube.com/embed/${ISI.laguYoutube}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
   window.onYouTubeIframeAPIReady = () => {
-    yt = new YT.Player("yt", {
-      events: {
-        onReady: () => { ytSiap = true; if (mau) putar(); },
-        onStateChange: e => {
-          if (e.data === YT.PlayerState.ENDED) yt.playVideo();
-          else if (e.data === YT.PlayerState.PLAYING) status(true);
-          else if (e.data === YT.PlayerState.PAUSED) status(false);
-        },
-        onError: kePiano
-      }
-    });
+    yt = new YT.Player("yt", { events: {
+      onStateChange: e => {
+        ytMain = e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING;
+        if (ytMain) lagu.pause();
+        status();
+      },
+      onError: () => { ytMain = false; $("#pemutar").hidden = true; }
+    } });
   };
   const s = buat("script");
   s.src = "https://www.youtube.com/iframe_api";
-  s.onerror = kePiano;
   document.head.append(s);
 }
 
@@ -245,8 +243,7 @@ $("#sambutan p").textContent = ISI.sambutan.teks;
 $("#sambutan button").textContent = ISI.sambutan.tombol;
 $("#sambutan button").onclick = () => {
   musik.hidden = false;
-  $("#pemutar").hidden = pakaiPiano;
-  status(false);
+  $("#pemutar").hidden = !adaYt;
   putar();
   tampilSoal();
 };
