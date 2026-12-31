@@ -64,7 +64,7 @@ const ISI = {
   ucapan: [
     { nama: "Mba Anya", foto: "anya", teks: "Dha, dari semua orang di sini, kamu paling banyak cerita ke aku. Yang bikin kesal, yang bikin capek, sampai yang cuma perlu dikeluarkan biar lega. Mungkin aku ga selalu punya jawabannya, tapi aku senang kamu memilih aku buat dengar. Nanti kalau ada orang yang kamu ga suka lewat, lenganku pasti nunggu disenggol. Kita ga sekantor lagi, tapi tempat ceritamu ga ikut pindah. Telepon aku kapan saja. Aku masih mau dengar semuanya." },
     { nama: "Mba Alin", foto: "alin", teks: "Ridha, aku tahu kamu suka segan sama aku. Mungkin karena aku ngomongnya pelan, jadi kamu ikut menahan suara. Padahal diam-diam aku senang kalau kamu lagi rame. Aku memang ga banyak bicara, jadi mungkin kamu ga pernah tahu ini: aku sayang sama kamu, dan aku bakal kehilangan. Lain kali kita ketemu, jangan segan lagi, ya. Duduk saja, cerita sekeras yang kamu mau. Kopinya biar aku yang siapkan." },
-    { nama: "Ulul", foto: "ulul", teks: "Woi, orang Lampung. Di kantor ini cuma kau yang bisa mengimbangi mulutku. Orang lain dengar kita adu bacot mungkin kira kita musuhan, padahal itu cara kita akrab. Sama-sama dari Sumatera, sama-sama jauh dari rumah, dan dengar suara kau yang lantam itu bikin tempat ini terasa sedikit kayak kampung sendiri. Habis ini aku mau ribut sama siapa? Katanya aku ga mungkin memuji kau, jadi sekali ini saja: kau orang baik, Dha. Aku bakal rindu. Udah, jangan nangis. Jelek." },
+    { nama: "Ulul", foto: "ulul", teks: "Woi, orang Lampung! Di kantor ini cuma samamu lah mba aku bisa adu bacot, yang lain mana ada yang tahan. Orang dengar kita ribut kek musuhan, padahal ya gitu lah cara kita akrab. Sama-sama orang Sumatera kita, mba. Dengar suara mba yang lantam itu, rasanya kek lagi di kampung sendiri. Habis ini sama siapa lagi aku mau ribut, mba? Katanya kan aku ga mungkin memuji mba. Ya udah, sekali ini aja, dengar baik-baik: orang baik nya mba ini. Rindu kali lah aku nanti samamu, mba. Udah, jangan nangis pula. Jelek kali." },
     { nama: "Aisyah", foto: "aisyah", teks: "Mba Ridha, aku tahu Mba suka segan sama aku karena aku orangnya pelan. Mba yang selantam itu, tapi ke aku selalu lebih hati-hati. Mungkin Mba kira aku ga sadar. Aku sadar, Mba, dan buatku itu manis sekali. Aku ga pandai ngomong panjang, jadi aku titip lewat tulisan ini: terima kasih sudah jadi kakak yang rame dan lembut dengan cara Mba sendiri. Semoga di tempat baru, ada yang menjaga perasaan Mba seperti Mba menjaga perasaanku." }
   ],
 
@@ -73,9 +73,6 @@ const ISI = {
 
   // Cuplikan resmi dari Apple Music, diputar otomatis dan berulang. Kosongkan ("") kalau mau piano.
   laguCuplikan: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fa/9e/ba/fa9eba70-2342-6243-0617-db2be2974277/mzaf_10161586659840346903.plus.aac.p.m4a",
-  // Lagu penuh di YouTube: kode di belakang "watch?v=".
-  laguYoutube: "9gXsae0FQAc",
-  judulLagu: "Colourway, Novo Amor. Tekan play di video untuk dengar lagu penuhnya.",
 
   // Foto bareng: simpan di folder foto dengan nama 1.jpg, 2.jpg, 3.jpg, dan seterusnya (maksimal 30).
   // Keterangan opsional, urut sesuai nomor foto. Contoh: ["Makan siang pertama", "Hi Five lengkap"]

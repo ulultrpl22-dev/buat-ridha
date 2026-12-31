@@ -41,9 +41,6 @@ h1:focus-visible,h2:focus-visible{outline:none}
 #pilihan button:disabled{cursor:default}
 @keyframes goyang{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #balasan{min-height:60px;margin:20px 0;font-size:20px;font-weight:600}
-#pemutar{display:flex;align-items:center;gap:18px;max-width:680px;margin:auto;padding:22px 22px 80px}
-#pemutar iframe{width:230px;height:200px;border:0;border-radius:10px;flex:none;max-width:60%}
-#pemutar p{font-weight:600;line-height:1.35}
 /* halaman ucapan */
 #akhir{background:var(--emas);color:var(--tua)}
 #akhir section{max-width:1000px;margin:auto;padding:clamp(48px,9vw,96px) 22px}
@@ -89,11 +86,6 @@ dialog::backdrop{background:rgba(35,4,15,.9)}
   <button class="utama" id="lanjut" hidden></button>
 </main>
 
-<div id="pemutar" hidden>
-  <iframe id="yt" title="Pemutar lagu YouTube" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-  <p></p>
-</div>
-
 <main id="akhir" hidden>
   <section id="surat"><h1 tabindex="-1"></h1></section>
   <div class="pita"><section id="orang"></section></div>
@@ -109,7 +101,7 @@ dialog::backdrop{background:rgba(35,4,15,.9)}
 <audio id="lagu" loop preload="auto"></audio>
 <dialog id="besar" aria-label="Foto ukuran besar"><img alt=""></dialog>
 
-<script src="isi.js?v=4"></script>
+<script src="isi.js?v=5"></script>
 <script>
 const $ = s => document.querySelector(s);
 const buat = (tag, teks) => { const e = document.createElement(tag); if (teks) e.textContent = teks; return e; };
@@ -188,13 +180,12 @@ function siapkanAkhir() {
 }
 
 // Lagu utama: cuplikan resmi. Kalau gagal dimuat, ganti ke piano bawaan.
-// Video YouTube untuk lagu penuh; begitu diputar, cuplikannya berhenti.
 const lagu = $("#lagu"), musik = $("#musik");
-let yt = null, ytMain = false, mau = false, diam = false;
+let mau = false, diam = false;
 
-function status() { musik.textContent = !lagu.paused || ytMain ? "Matikan lagu" : "Putar lagu"; }
+function status() { musik.textContent = !lagu.paused ? "Matikan lagu" : "Putar lagu"; }
 function putar() { mau = true; diam = false; lagu.play().catch(status); }
-function henti() { mau = false; diam = true; lagu.pause(); if (ytMain) yt.pauseVideo(); }
+function henti() { mau = false; diam = true; lagu.pause(); }
 
 lagu.onplay = lagu.onpause = status;
 lagu.onerror = () => {
@@ -203,31 +194,17 @@ lagu.onerror = () => {
   if (mau) putar();
 };
 lagu.src = ISI.laguCuplikan || "lagu-bawaan.mp3";
-musik.onclick = () => !lagu.paused || ytMain ? henti() : putar();
+musik.onclick = () => !lagu.paused ? henti() : putar();
 
 // Browser melarang suara sebelum ada klik, jadi lagu mulai di klik pertama, di mana pun
 for (const jenis of ["pointerup", "keydown"]) addEventListener(jenis, e => {
   if (lagu.paused && !diam && !musik.contains(e.target)) putar();
 });
 
-const adaYt = ISI.laguYoutube && location.protocol !== "file:";
-if (adaYt) {
-  $("#pemutar p").textContent = ISI.judulLagu;
-  $("#yt").src = `https://www.youtube.com/embed/${ISI.laguYoutube}?enablejsapi=1&playsinline=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
-  window.onYouTubeIframeAPIReady = () => {
-    yt = new YT.Player("yt", { events: {
-      onStateChange: e => {
-        ytMain = e.data === YT.PlayerState.PLAYING || e.data === YT.PlayerState.BUFFERING;
-        if (ytMain) { diam = true; lagu.pause(); }
-        status();
-      },
-      onError: () => { ytMain = false; $("#pemutar").hidden = true; }
-    } });
-  };
-  const s = buat("script");
-  s.src = "https://www.youtube.com/iframe_api";
-  document.head.append(s);
-}
+// Pelan di awal dan akhir supaya sambungan ulangannya halus
+setInterval(() => {
+  if (!lagu.paused && lagu.duration) lagu.volume = Math.max(0, Math.min(1, lagu.currentTime / 2, (lagu.duration - lagu.currentTime) / 2.5));
+}, 50);
 
 function tampilAkhir() {
   buka("akhir");
@@ -247,11 +224,10 @@ $("#sambutan h1").textContent = ISI.sambutan.judul;
 $("#sambutan p").textContent = ISI.sambutan.teks;
 $("#sambutan button").textContent = ISI.sambutan.tombol;
 $("#sambutan button").onclick = () => {
-  $("#pemutar").hidden = !adaYt;
   tampilSoal();
 };
 $("#lanjut").onclick = () => ++no < soal.length ? tampilSoal() : tampilAkhir();
-$("#ulang").onclick = () => { no = 0; henti(); diam = false; $("#pemutar").hidden = true; [...kain.children].forEach(x => x.classList.remove("jadi")); buka("sambutan"); };
+$("#ulang").onclick = () => { no = 0; henti(); diam = false; [...kain.children].forEach(x => x.classList.remove("jadi")); buka("sambutan"); };
 $("#besar").onclick = () => $("#besar").close();
 siapkanAkhir();
 </script>
